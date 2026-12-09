@@ -1,0 +1,31 @@
+// Avant : une station de test physique par banc. Schéma générique, sans nom ni adresse.
+digraph avant {
+  graph [rankdir=LR, bgcolor="white", fontname="Inter", fontsize=13, nodesep=0.45, ranksep=0.8,
+         splines=spline, pad=0.3,
+         label="Avant : chaque banc de test repose sur une station physique qui démarre les serveurs par le réseau",
+         labelloc=t, fontcolor="#334155"];
+  node  [shape=box, style="rounded,filled", fontname="Inter", fontsize=12, color="#334155",
+         fillcolor="#F1F5F9", penwidth=1.1, margin="0.16,0.08"];
+  edge  [color="#475569", penwidth=1.2, arrowsize=0.7, fontname="Inter", fontsize=10, fontcolor="#334155"];
+
+  usine [label="Réseau de l'usine\n(proxy, serveurs de production)", fillcolor="#E0F2FE"];
+
+  subgraph cluster_bancs {
+    label="Bancs de test"; labelloc=t; fontsize=12; fontcolor="#334155";
+    color="#94A3B8"; penwidth=1; style="rounded"; margin=14;
+    st1 [label="Station physique 1\nPXE, DHCP, TFTP, HTTP\ndisques locaux"];
+    st2 [label="Station physique 2\nPXE, DHCP, TFTP, HTTP\ndisques locaux"];
+    stn [label="Station physique n\n(une par banc)"];
+  }
+
+  subgraph cluster_cmd {
+    label="Serveurs en cours de qualification"; labelloc=t; fontsize=12; fontcolor="#334155";
+    color="#94A3B8"; penwidth=1; style="rounded"; margin=14;
+    sw  [label="Switch du banc", fillcolor="#E0F2FE"];
+    srv [label="Serveurs d'une commande\n(baie ou serveurs isolés)\ndémarrés par le réseau", fillcolor="#DCFCE7"];
+  }
+
+  usine -> st1; usine -> st2; usine -> stn;
+  st1 -> sw [label="boot réseau\net tests"]; st2 -> sw; stn -> sw;
+  sw -> srv;
+}

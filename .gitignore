@@ -1,0 +1,10 @@
+# Rendus temporaires et caches
+*.png.tmp
+__pycache__/
+.venv/
+
+# Jamais versionnés
+*.tfvars
+*.tfstate*
+.terraform/
+.env

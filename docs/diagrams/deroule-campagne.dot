@@ -1,0 +1,36 @@
+// Déroulé d'une campagne, de la commande au rapport. Redessiné, sans nom ni adresse interne.
+digraph deroule {
+  graph [rankdir=TB, bgcolor="white", fontname="Inter", fontsize=13, nodesep=0.5, ranksep=0.32,
+         splines=spline, compound=true, pad=0.3,
+         label="Une campagne en 10 étapes : une commande sur le serveur d'administration, aucune intervention ensuite",
+         labelloc=t, fontcolor="#334155"];
+  node  [shape=box, style="rounded,filled", fontname="Inter", fontsize=12, color="#334155",
+         fillcolor="#F1F5F9", penwidth=1.1, margin="0.18,0.08", width=4.6];
+  edge  [color="#475569", penwidth=1.2, arrowsize=0.7, fontname="Inter", fontsize=10, fontcolor="#334155"];
+
+  cmd [label="bench  (choix du profil, des scénarios, du nombre de cibles,\nde leur taille et du réglage de stockage)", fillcolor="#E0F2FE"];
+
+  e1 [label="1. Relever puis appliquer le réglage du stockage\n(écriture synchrone, cache de données), vérifié", fillcolor="#FEF3C7"];
+  e2 [label="2. Terraform : créer la zone de test\n(VLAN dédié + VM station)"];
+  e3 [label="3. Attendre que la station soit prête\n(cloud-init, auto-test, signal READY)"];
+
+  subgraph cluster_scen {
+    label="Pour chaque scénario demandé"; labelloc=b; labeljust=r; fontsize=12; fontcolor="#334155";
+    color="#94A3B8"; penwidth=1; style="rounded,dashed"; margin=16;
+    e4 [label="4. Ansible : configurer la station pour le scénario\n(routage, NAT, re-export NFS, carte Jumbo...)"];
+    e5 [label="5. Créer jusqu'à 100 cibles, démarrage iPXE sur\nl'image AlmaLinux 9 en mémoire, préparation,\ncapteurs, tests fio à départ commun, collecte", fillcolor="#DCFCE7"];
+    e6 [label="6. Rapatrier les résultats, contrôler\ncomplétude (au moins 95 %) et simultanéité"];
+    e7 [label="7. Détruire les cibles, purger les données\nde cette zone seulement", fillcolor="#FEF3C7"];
+    e8 [label="8. Ansible : déconfigurer le scénario"];
+  }
+
+  e9  [label="9. Terraform : détruire la zone\n(nouvelle tentative si une interface se libère lentement)"];
+  e10 [label="10. Restaurer le réglage d'origine du stockage,\ngénérer le rapport (HTML, CSV, graphiques)", fillcolor="#E0F2FE"];
+
+  g [shape=note, fillcolor="#FFFFFF", width=2.8, fontsize=11,
+     label="Garde-fous\l- chronologie horodatée de chaque étape\l- nettoyage en cascade sur erreur\l- état Terraform isolé par run\l- verrous : zones en parallèle\l- empreinte du code dans chaque run\l- arrêt propre (bench arreter)\l"];
+
+  cmd -> e1 -> e2 -> e3 -> e4 -> e5 -> e6 -> e7 -> e8 -> e9 -> e10;
+  e8 -> e4 [style=dashed, constraint=false, label=" scénario\n suivant"];
+  { rank=same; e2; g; }
+}

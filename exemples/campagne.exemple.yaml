@@ -1,0 +1,37 @@
+# FORMAT INVENTÉ POUR CE DÉPÔT : il illustre l'approche, ce n'est pas le fichier
+# de l'outil réel (dont le code appartient à Bull). Toutes les valeurs sont fictives.
+campagne:
+  profil: test                 # test : on peut toucher aux réglages du stockage ; prod : jamais
+  zone: 1                      # plusieurs zones peuvent tourner en parallèle
+  scenarios: [1, 2, 3, 4, 5]
+
+cibles:
+  nombre: 100
+  vcpu: 2
+  memoire_go: 2
+  image: almalinux9-ram        # construite par l'outil, démarrée par iPXE
+  placement: auto              # ou un hôte imposé
+
+reseau:
+  vlan_test: 3999
+  plage_test: 10.99.0.0/23
+  mtu_jumbo: 9000              # scénario 2 seulement
+
+stockage:
+  ecriture_synchrone: standard # relevée, appliquée, vérifiée, puis restaurée
+  mode_mesure: chemin          # chemin (cache actif) ou disques (cache de données coupé)
+
+tests_fio:
+  fichier_go: 1                # pré-rempli de données aléatoires
+  montee_s: 15
+  mesure_s: 60
+  liste:
+    - {nom: seq_read,   rw: read,      bs: 1M,  iodepth: 4}
+    - {nom: seq_write,  rw: write,     bs: 1M,  iodepth: 4}
+    - {nom: rand_read,  rw: randread,  bs: 16k, iodepth: 4}
+    - {nom: rand_write, rw: randwrite, bs: 16k, iodepth: 4}
+
+verdict:
+  completude_min_pct: 95       # au moins 95 % des VM avec un résultat valide
+  simultaneite_min_pct: 90     # part de la fenêtre où toutes les VM tournaient ensemble
+  ecart_horloge_max_s: 1

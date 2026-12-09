@@ -1,0 +1,6 @@
+scenario,lecture_seq_mo_s,ecriture_seq_mo_s,lecture_alea_iops,ecriture_alea_iops,p99_ecriture_alea_ms,cov_lecture_alea_pct
+1-routage,4651,1194,167469,36699,31.3,2.6
+2-direct,11439,1234,245419,37120,31.1,1.0
+3-reexport,3364,1238,57494,49072,73.9,0.3
+4-sr-nfs,8269,2076,181586,21242,56.9,18.7
+5-sr-iscsi,3004,1931,108810,36967,41.7,35.9

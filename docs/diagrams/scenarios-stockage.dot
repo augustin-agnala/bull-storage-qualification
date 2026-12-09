@@ -1,0 +1,34 @@
+// Les cinq chemins d'accès au stockage comparés par l'outil. Redessiné, générique.
+digraph scenarios {
+  graph [rankdir=LR, bgcolor="white", fontname="Inter", fontsize=13, nodesep=0.25, ranksep=0.55,
+         splines=spline, pad=0.3, newrank=true,
+         label="Cinq chemins entre une VM de test et le stockage, mesurés dans les mêmes conditions",
+         labelloc=t, fontcolor="#334155"];
+  node  [shape=box, style="rounded,filled", fontname="Inter", fontsize=12, color="#334155",
+         fillcolor="#F1F5F9", penwidth=1.1, margin="0.14,0.06", width=1.9];
+  edge  [color="#475569", penwidth=1.2, arrowsize=0.7, fontname="Inter", fontsize=10, fontcolor="#334155"];
+
+  subgraph cluster_disque {
+    label="Disque virtuel : l'hyperviseur fournit le disque, la VM ne voit pas le réseau de stockage"; labelloc=b; fontsize=12; fontcolor="#334155";
+    c5 [label="5. VM cible\nfio sur disque"]; m5 [label="Hôte XCP-ng\nSR iSCSI (LVM)", fillcolor="#DCFCE7"]; s5 [label="NAS\ncible iSCSI", fillcolor="#FEF3C7"];
+    c4 [label="4. VM cible\nfio sur disque"]; m4 [label="Hôte XCP-ng\nSR NFS (VHD)", fillcolor="#DCFCE7"]; s4 [label="NAS\nexport NFS", fillcolor="#FEF3C7"];
+    color="#94A3B8"; penwidth=1; style="rounded"; margin=12;
+  }
+
+  subgraph cluster_fichier {
+    label="Accès fichier : la VM monte elle-même le partage NFS"; labelloc=t; fontsize=12; fontcolor="#334155";
+    c3 [label="3. VM cible\nfio"]; m3 [label="Station\nre-export NFS", fillcolor="#E0F2FE"]; s3 [label="NAS\nexport NFS", fillcolor="#FEF3C7"];
+    c2 [label="2. VM cible\nfio"]; m2 [label="Réseau dédié\nJumbo, MTU 9000", fillcolor="#E0F2FE"]; s2 [label="NAS\nexport NFS", fillcolor="#FEF3C7"];
+    c1 [label="1. VM cible\nfio"]; m1 [label="Station\nroutage + NAT", fillcolor="#E0F2FE"]; s1 [label="NAS\nexport NFS", fillcolor="#FEF3C7"];
+    color="#94A3B8"; penwidth=1; style="rounded"; margin=12;
+  }
+  c1 -> m1 [label="NFSv3"]; m1 -> s1 [label="NFSv3"];
+  c2 -> m2 [label="NFSv3"]; m2 -> s2 [label="NFSv3"];
+  c3 -> m3 [label="NFSv3"]; m3 -> s3 [label="NFSv4.2"];
+  c4 -> m4 [label="disque\nvirtuel"]; m4 -> s4 [label="NFS"];
+  c5 -> m5 [label="disque\nvirtuel"]; m5 -> s5 [label="iSCSI"];
+
+  { rank=same; c1; c2; c3; c4; c5; }
+  { rank=same; m1; m2; m3; m4; m5; }
+  { rank=same; s1; s2; s3; s4; s5; }
+}

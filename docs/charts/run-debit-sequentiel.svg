@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="484" viewBox="0 0 900 484" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="900" height="484" fill="#ffffff"/>
+<text x="24" y="34" font-size="18" font-weight="600" fill="#191919">Débit séquentiel total, 100 VM simultanées</text>
+<text x="24" y="58" font-size="13" fill="#666666">Run complet du 02/12/2026, blocs de 1 Mo, 20 tests sur 20 valides (100/100 VM)</text>
+<rect x="24" y="70" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="42" y="81" font-size="12" fill="#191919">Lecture</text>
+<rect x="103" y="70" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="121" y="81" font-size="12" fill="#191919">Écriture</text>
+<line x1="190.0" y1="86" x2="190.0" y2="378" stroke="#E2E8F0" stroke-width="1"/>
+<text x="190.0" y="396" font-size="11" fill="#666666" text-anchor="middle">0</text>
+<line x1="293.3" y1="86" x2="293.3" y2="378" stroke="#E2E8F0" stroke-width="1"/>
+<text x="293.3" y="396" font-size="11" fill="#666666" text-anchor="middle">2 000</text>
+<line x1="396.7" y1="86" x2="396.7" y2="378" stroke="#E2E8F0" stroke-width="1"/>
+<text x="396.7" y="396" font-size="11" fill="#666666" text-anchor="middle">4 000</text>
+<line x1="500.0" y1="86" x2="500.0" y2="378" stroke="#E2E8F0" stroke-width="1"/>
+<text x="500.0" y="396" font-size="11" fill="#666666" text-anchor="middle">6 000</text>
+<line x1="603.3" y1="86" x2="603.3" y2="378" stroke="#E2E8F0" stroke-width="1"/>
+<text x="603.3" y="396" font-size="11" fill="#666666" text-anchor="middle">8 000</text>
+<line x1="706.7" y1="86" x2="706.7" y2="378" stroke="#E2E8F0" stroke-width="1"/>
+<text x="706.7" y="396" font-size="11" fill="#666666" text-anchor="middle">10 000</text>
+<line x1="810.0" y1="86" x2="810.0" y2="378" stroke="#E2E8F0" stroke-width="1"/>
+<text x="810.0" y="396" font-size="11" fill="#666666" text-anchor="middle">12 000</text>
+<text x="500.0" y="416" font-size="12" fill="#666666" text-anchor="middle">Mo/s (somme des 100 VM)</text>
+<text x="178" y="115.0" font-size="13" fill="#191919" text-anchor="end">1. Routage (station)</text>
+<g><title>1. Routage (station) · Lecture : 4 651 Mo/s (somme des 100 VM)</title><path d="M190,92 h236.3 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-236.3 z" fill="#257de0"/></g>
+<text x="436.3" y="105" font-size="11.5" fill="#191919">4 651</text>
+<g><title>1. Routage (station) · Écriture : 1 194 Mo/s (somme des 100 VM)</title><path d="M190,112 h57.7 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-57.7 z" fill="#f47230"/></g>
+<text x="257.7" y="125" font-size="11.5" fill="#191919">1 194</text>
+<text x="178" y="175.0" font-size="13" fill="#191919" text-anchor="end">2. Direct (Jumbo)</text>
+<g><title>2. Direct (Jumbo) · Lecture : 11 439 Mo/s (somme des 100 VM)</title><path d="M190,152 h587.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-587.0 z" fill="#257de0"/></g>
+<text x="787.0" y="165" font-size="11.5" fill="#191919">11 439</text>
+<g><title>2. Direct (Jumbo) · Écriture : 1 234 Mo/s (somme des 100 VM)</title><path d="M190,172 h59.8 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-59.8 z" fill="#f47230"/></g>
+<text x="259.8" y="185" font-size="11.5" fill="#191919">1 234</text>
+<text x="178" y="235.0" font-size="13" fill="#191919" text-anchor="end">3. Re-export NFS</text>
+<g><title>3. Re-export NFS · Lecture : 3 364 Mo/s (somme des 100 VM)</title><path d="M190,212 h169.8 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-169.8 z" fill="#257de0"/></g>
+<text x="369.8" y="225" font-size="11.5" fill="#191919">3 364</text>
+<g><title>3. Re-export NFS · Écriture : 1 238 Mo/s (somme des 100 VM)</title><path d="M190,232 h60.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-60.0 z" fill="#f47230"/></g>
+<text x="260.0" y="245" font-size="11.5" fill="#191919">1 238</text>
+<text x="178" y="295.0" font-size="13" fill="#191919" text-anchor="end">4. SR NFS</text>
+<g><title>4. SR NFS · Lecture : 8 269 Mo/s (somme des 100 VM)</title><path d="M190,272 h423.2 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-423.2 z" fill="#257de0"/></g>
+<text x="623.2" y="285" font-size="11.5" fill="#191919">8 269</text>
+<g><title>4. SR NFS · Écriture : 2 076 Mo/s (somme des 100 VM)</title><path d="M190,292 h103.3 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-103.3 z" fill="#f47230"/></g>
+<text x="303.3" y="305" font-size="11.5" fill="#191919">2 076</text>
+<text x="178" y="355.0" font-size="13" fill="#191919" text-anchor="end">5. SR iSCSI</text>
+<g><title>5. SR iSCSI · Lecture : 3 004 Mo/s (somme des 100 VM)</title><path d="M190,332 h151.2 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-151.2 z" fill="#257de0"/></g>
+<text x="351.2" y="345" font-size="11.5" fill="#191919">3 004</text>
+<g><title>5. SR iSCSI · Écriture : 1 931 Mo/s (somme des 100 VM)</title><path d="M190,352 h95.8 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-95.8 z" fill="#f47230"/></g>
+<text x="295.8" y="365" font-size="11.5" fill="#191919">1 931</text>
+<text x="24" y="468" font-size="11.5" fill="#666666">Lectures servies par le cache mémoire du NAS de test : ces chiffres comparent les chemins d&#x27;accès, pas les disques.</text>
+</svg>

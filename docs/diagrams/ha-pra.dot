@@ -1,0 +1,46 @@
+// Preuves de concept de haute disponibilité et amorce de PRA. Générique, adresses absentes.
+digraph ha {
+  graph [rankdir=LR, bgcolor="white", fontname="Inter", fontsize=13, nodesep=0.35, ranksep=0.6,
+         splines=spline, pad=0.3, newrank=true,
+         label="Haute disponibilité (A, B, C : même socle Terraform + Ansible) et amorce de reprise (D)",
+         labelloc=t, fontcolor="#334155"];
+  node  [shape=box, style="rounded,filled", fontname="Inter", fontsize=12, color="#334155",
+         fillcolor="#F1F5F9", penwidth=1.1, margin="0.14,0.07"];
+  edge  [color="#475569", penwidth=1.2, arrowsize=0.7, fontname="Inter", fontsize=10, fontcolor="#334155"];
+
+  subgraph cluster_pra {
+    label="D. Sauvegarde et amorce de PRA"; labelloc=t; fontsize=12; fontcolor="#334155";
+    color="#94A3B8"; penwidth=1; style="rounded"; margin=12;
+    n1 [label="NAS principal\njeux de données ZFS", fillcolor="#FEF3C7"];
+    n2 [label="NAS de sauvegarde\n6 disques de 18 To", fillcolor="#FEF3C7"];
+  }
+  subgraph cluster_true {
+    label="C. Base « 3 nœuds » : réplication par le moteur"; labelloc=t; fontsize=12; fontcolor="#334155";
+    color="#94A3B8"; penwidth=1; style="rounded"; margin=12;
+    t1 [label="primaire", fillcolor="#DCFCE7"];
+    t3 [label="réplica\n(arbitre en cas de partition)"]; t2 [label="réplica"];
+  }
+  subgraph cluster_pseudo {
+    label="B. Base « 2 nœuds » : données sur stockage partagé"; labelloc=t; fontsize=12; fontcolor="#334155";
+    color="#94A3B8"; penwidth=1; style="rounded"; margin=12;
+    pcs [label="Pacemaker + Corosync\ngroupe : VIP, montage, service", fillcolor="#E0F2FE"];
+    pb [label="nœud de secours\n(service arrêté)"]; pa [label="nœud actif\nPostgreSQL ou MongoDB", fillcolor="#DCFCE7"];
+    nfs2 [label="Partage NFS\nrépertoire de données", fillcolor="#FEF3C7"];
+  }
+  subgraph cluster_ssh {
+    label="A. Accès SSH : 2 nœuds, adresse virtuelle"; labelloc=t; fontsize=12; fontcolor="#334155";
+    color="#94A3B8"; penwidth=1; style="rounded"; margin=12;
+    vip1 [label="VIP keepalived (VRRP)\npriorités égales, nopreempt", fillcolor="#E0F2FE"];
+    sb [label="nœud 2\nsshd"]; sa [label="nœud 1\nsshd"];
+    nfs1 [label="Partage NFS\nclés d'hôte + /home", fillcolor="#FEF3C7"];
+  }
+
+  vip1 -> sa; vip1 -> sb [style=dashed, label="bascule"];
+  sa -> nfs1; sb -> nfs1;
+  pcs -> pa; pcs -> pb [style=dashed, label="bascule"];
+  pa -> nfs2; pb -> nfs2 [style=dashed];
+  t1 -> t2 [label="streaming /\nreplica set"]; t1 -> t3;
+  n1 -> n2 [label="réplication\nZFS"];
+
+  { rank=same; vip1; pcs; t1; n1; }
+}

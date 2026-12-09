@@ -1,0 +1,34 @@
+// Après : les stations deviennent des VM sur un pool XCP-ng, avec un stockage partagé.
+digraph apres {
+  graph [rankdir=TB, bgcolor="white", fontname="Inter", fontsize=13, nodesep=0.6, ranksep=0.55,
+         splines=spline, pad=0.3,
+         label="Après : les stations deviennent des VM sur une plateforme VATES,\net tout dépend alors du stockage partagé",
+         labelloc=t, fontcolor="#334155"];
+  node  [shape=box, style="rounded,filled", fontname="Inter", fontsize=12, color="#334155",
+         fillcolor="#F1F5F9", penwidth=1.1, margin="0.16,0.08"];
+  edge  [color="#475569", penwidth=1.2, arrowsize=0.7, fontname="Inter", fontsize=10, fontcolor="#334155"];
+
+  usine [label="Réseau de l'usine\n(proxy, serveurs de production)", fillcolor="#E0F2FE"];
+
+  subgraph cluster_vates {
+    label="Plateforme VATES"; labelloc=b; fontsize=12; fontcolor="#334155";
+    color="#94A3B8"; penwidth=1; style="rounded"; margin=14;
+    xo   [label="Xen Orchestra\n(API, pilotée par Terraform)"];
+    pool [label="Pool d'hôtes XCP-ng\nstations de test en VM\n(une par banc, créées à la demande)", fillcolor="#DCFCE7"];
+    nas  [label="Stockage partagé\nNFS ou iSCSI\n(disques des VM, données de test)", fillcolor="#FEF3C7"];
+  }
+
+  subgraph cluster_cmd {
+    label="Serveurs en cours de qualification"; labelloc=b; fontsize=12; fontcolor="#334155";
+    color="#94A3B8"; penwidth=1; style="rounded"; margin=14;
+    sw  [label="Switchs des bancs\n(VLAN par banc)", fillcolor="#E0F2FE"];
+    srv [label="Serveurs d'une commande\ndémarrés par le réseau", fillcolor="#DCFCE7"];
+  }
+
+
+  usine -> xo;
+  xo -> pool [label="crée, configure,\ndétruit"];
+  pool -> nas [dir=both, label="E/S de toutes\nles stations"];
+  pool -> sw [label="boot réseau\net tests"];
+  sw -> srv;
+}
